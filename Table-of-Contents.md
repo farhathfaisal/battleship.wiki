@@ -1,4 +1,4 @@
-# Table of Contents
+
 1. [Our Team](#example)
 2. [Game Overview](#example2)
 3. [Third Example](#third-example)
