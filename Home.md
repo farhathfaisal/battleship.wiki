@@ -44,6 +44,14 @@ The game is where the user "plays the game". The user can click on the opponents
 #### Post Game
 In the post game screen the user can see if they won or lost the game.
 
+## User Interface
+### Main Menu
+Here the player is given the option to play with a friend, a random player or the computer. If they click on friend they are given a link to share with their friend and random will present the player with a random online user.Before the player enters a game they have the option to organise their fleet on their grid.    
+
+### The Grid
+Once the game starts the user is able to click any of the given squared on the enemy's grid to attack. If they are successful it will allow them to keep selecting grid units to attack the enemy player's fleet.   
+
+
 ## Gameplay
 Before the game begins, each player must put their boat on the grid. Each ship can be arranged horizontally or vertically. And the ship can not overlap or exceed the grid. The number of squares for each ship is determined by the type of the ship. The following is the type of the ship:
 
