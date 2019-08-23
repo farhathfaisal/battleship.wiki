@@ -73,14 +73,14 @@ destroy all of your opponent's ship.
 
 ## Assets 
 
+### Game Grid 
+The game board will be 10x10 grid with the number column on the left and letter row on top 
+![game-board](https://raw.githubusercontent.com/farhathfaisal/battleship/master/Wiki/Image/game-board-assets.png?token=AC33YIWEDPH7PTFFSP6RJC25M6QJS)
+
 ### Battleships
 There will be 2 sets of 5 png images of battleships to be used in this game. 1 set will be in blue for the player and the enemy ships will be red. The aesthetic of this game will be pixel based and the board will be a grid block . The ships will be block units of specified lengths.  
 
 ![ships](https://raw.githubusercontent.com/farhathfaisal/battleship/master/Wiki/Image/ships-assets.png?token=AC33YIRTN6HBJP5K33GPDNS5M6NVO)
-
-### Game Grid 
-The game board will be 10x10 grid with the number column on the left and letter row on top 
-![game-board](https://raw.githubusercontent.com/farhathfaisal/battleship/master/Wiki/Image/game-board-assets.png?token=AC33YIWEDPH7PTFFSP6RJC25M6QJS)
 
 ### Audio 
 The game will have the following audio files:
