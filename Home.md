@@ -42,7 +42,7 @@ The game is where the user "plays the game". The user can click on the opponents
 ![game](https://raw.githubusercontent.com/farhathfaisal/battleship/master/Wiki/Image/gameInProgress.png?token=ADCFOV3IPMKSLXEFEPDULDC5M6NBM)
 
 #### Post Game
-In the post game screen the user can see if they won or lost the game.
+In the post game screen the user can see if they won or lost the game. The user can also choose to start a new game here if they wish
 
 ## User Interface
 ### Main Menu
