@@ -1,1 +1,1 @@
-.
+On the menu where you are given the option to place your fleet on the grid, the ships are not placed on the grid you click on. Instead they are placed two grid units down.
