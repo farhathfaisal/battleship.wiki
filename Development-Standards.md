@@ -1,2 +1,3 @@
- Tools:IcsharpeCode
- Coding Standard:https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/inside-a-program/coding-conventions
+Tools:IcsharpeCode
+
+Coding Standard:https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/inside-a-program/coding-conventions
