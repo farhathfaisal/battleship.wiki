@@ -31,6 +31,18 @@ The menu controller handles the drawing and user interactions from the menus in 
 ### UtilityFunctions.vb
 This includes a number of utility methods for drawing and interacting with the mouse.
 
+### Model folder
+Stores the models
+#### AIHardPlayer.vb
+AIHardPlayer is a type of player. This AI will know directions of ships when it has found 2 ship tiles and will try to destroy that ship. If that ship is not destroyed it will shoot the other way. Ship still not destroyed, then the AI knows it has hit multiple ships. Then will try to destoy all around tiles that have been hit.
+
+#### AIMediumPlayer.vb
+#### AIMediumPlayer.vb
+#### AIMediumPlayer.vb
+#### AIMediumPlayer.vb
+
+
+
 # Resources
 Located in the ./resources folder
 
