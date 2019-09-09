@@ -1,6 +1,9 @@
-Tools:IcsharpeCode
+## Tools:
 
-Development Standards:
+IcsharpeCode
+
+## Development Standards:
+
 Coding conventions are used for the following purposes:
 
 They create a consistent look to the code, so that readers can focus on content, not layout.
