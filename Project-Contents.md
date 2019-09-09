@@ -1,5 +1,3 @@
-# How much existing documentation is available
-It has 26 files in total
 
 # Source Files
 Located in the ./src folder
