@@ -1,1 +1,2 @@
- - Add feature to give users the option to turn off the background music
+- Add feature to give users the option to turn off the background music
+- Add prompts to tell the user what they're meant to do
