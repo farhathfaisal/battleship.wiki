@@ -1,2 +1,3 @@
 - Add feature to give users the option to turn off the background music
 - Add prompts to tell the user what they're meant to do
+- Player can choose different size of grids and number of ships in the menu.
