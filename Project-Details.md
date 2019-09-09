@@ -265,6 +265,41 @@ DrawSmallField():
 
 Draws a small field, showing the attacks made and the locations of the player's ships.
 
+DrawCustomField():
+
+Draws the player's grid and ships.
+
+Message() :
+
+The message to display.
+
+DrawMessage():
+
+Draws the message to the screen.
+
+DrawBackground()
+
+Draws the background for the current state of the game.
+
+AddAnimation():
+
+Shows the animation on a point.
+
+UpdateAnimations():
+
+Updates the added animation.
+
+DrawAnimations():
+
+Draws animations.
+
+DrawAnimationSequence():
+
+Draws animations on Cells.
+
+
+
+
 
 
 
