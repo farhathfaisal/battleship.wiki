@@ -7,13 +7,19 @@ This function identified user's input, for example, user presses ESC Key it will
 
 
 DoDeployClick()
- This function is about moving ships around the whole grid.
+
+This function is about moving ships around the whole grid.
+
 
 DrawDeployment()
+
 This function draws all buttons and ships in the game.
 
+
 GetShipMouseIsOver()
+
 This function will return the name of ship if Mouse is over that ship.
+
 
 
 
