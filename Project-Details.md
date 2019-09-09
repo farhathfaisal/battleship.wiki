@@ -297,7 +297,7 @@ DrawAnimationSequence():
 
 Draws animations on Cells.
 
-##AIHardPlayer.vb
+## AIHardPlayer.vb
 
 Class AIHardPlayer: 
 
@@ -371,7 +371,7 @@ The function “MoveToTopOfStack” will reorder the stack by checking the coord
 
 AddTarget(ByVal row As Integer, ByVal column As Integer): AddTarget will add the target it wants to fire to the stack.
 
-##AIMediumPlayer.vb
+## AIMediumPlayer.vb
 
 Class AIMediumPlayer: 
 
@@ -401,7 +401,7 @@ AddTarget(ByVal row As Integer, ByVal column As Integer):
 
 AddTarget will add the target it wants to fire to the stack.
 
-##AIOption.vb
+## AIOption.vb
 
 AIOption: 
 
@@ -413,7 +413,7 @@ Medium: Medium, marks squares around hits.
 
 Hard: As medium, but removes shots once it misses.
 
-##AIPlayer.vb
+## AIPlayer.vb
 
 Class AIPlayer: 
 
@@ -458,7 +458,7 @@ Delay():
 
 Wait a short time to simulate thinking time.
 
-##AttackResult.vb
+## AttackResult.vb
 
 Class AttackResult: AttackResult gives the result after one shot.
 
@@ -491,7 +491,7 @@ ToString():
 
 Displays the textual information about the attack.
 
-##BattleShipsGame.vb
+## BattleShipsGame.vb
 
 Class BattleShipsGame: 
 
@@ -521,7 +521,7 @@ Shoot(ByVal row As Integer, ByVal col As Integer):
 
 The shot will be exchanged between players and checked to see if a player has been killed. It also allows the current player to click on the enemy grid.
 
-##Direction.vb
+## Direction.vb
 
 Direction: The direction the ship can be oriented.
 
@@ -529,7 +529,7 @@ LeftRight: The ship is oriented left/right.
 
 UpDown: The ship is oriented up/down.
 
-##ISeaGrid.vb
+## ISeaGrid.vb
 
 ISeaGrid: 
 
@@ -547,7 +547,7 @@ HitTile(ByVal row As Integer, ByVal col As Integer):
 
 Mark the indicated tile as shot.
 
-##Player.vb
+## Player.vb
 
 Player: 
 
@@ -608,13 +608,13 @@ RandomizeDeployment():
 
 For each ship to deploy in shipist. Generate random position until the ship can be placed.Try to place ship, if position unplaceable, generate new coordinates
 
-##ResultOfAttack.vb
+## ResultOfAttack.vb
 
 Public Enum ResultOfAttack:
 
 The result of an attack.This function include Hit,Miss,Destroyed,ShotAlready,GameOver.Hit mean player hit something, Miss mean player missed the target, Destroyed mean Player destroyed a ship, ShotAlready mean the location already shot and Gameover mean game is over.
 
-##SeaGrid.vb
+## SeaGrid.vb
 
 Class SeaGrid: 
 
@@ -660,7 +660,7 @@ HitTile(ByVal row As Integer, ByVal col As Integer):
 
 HitTile hits a tile at a row/col, and whatever tile has been hit, a result will be displayed.
 
-##SeaGridAdapter.vb
+## SeaGridAdapter.vb
 
 Class SeaGridAdapter: 
 
@@ -674,7 +674,7 @@ Private Sub MyGrid_Changed(ByVal sender As Object, ByVal e As EventArgs):
 
  MyGrid_Changed causes the grid to be redrawn by raising a changed event.
 
-##Ship.vb
+## Ship.vb
 
 Class Ship: 
 
@@ -720,11 +720,11 @@ Deployed(ByVal direction As Direction, ByVal row As Integer, ByVal col As Intege
 
 Record that the ship is now deployed.
 
-##ShipName.vb
+## ShipName.vb
 
 ShipName: The names of all of the ships.
 
-##Tile.vb
+## Tile.vb
 
 Class Tile:
 
@@ -763,7 +763,7 @@ Shoot():
 Shoot allows a tile to be shot at, and if the tile has been hit before
 it will give an error.
 
-##TileView.vb
+## TileView.vb
 
 TileView: 
 
