@@ -1,3 +1,5 @@
+# Totally it has 26 files in the whole document
+
 # Source Files
 Located in the ./src folder
 
