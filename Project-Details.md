@@ -297,6 +297,486 @@ DrawAnimationSequence():
 
 Draws animations on Cells.
 
+##AIHardPlayer.vb
+
+Class AIHardPlayer: 
+
+Create a class about AIHardplay. It means creating an AIplayer with hard mode. AI can manipulate the player's opponent to play the game. When the AI does not hit the ship, it will randomly select another target. If the AI hits the ship, it will select adjacent tiles to attack.
+
+Target: 
+
+The goal allows the AI to know more things, such as the target of the shot.
+
+ShotAt(): 
+
+The target shot at a tile. This class is a value of target shots. And return it.
+Source()():
+
+ Add this location as the source of the target. Its value is the source that adds this location as the target. It returns the source that added this location as the target.
+
+SameRow(): 
+
+If the source shot and the shoot at shot are on the same Row, then a boolean true is given.
+
+SameColumn(): 
+
+If the source shot and the shoot at shot are on the same Column, then a boolean true is given.
+AIStates: The state of AI is private. Currently, there are two states where AI can search for a ship, or if it finds a ship, it will target the same ship. 
+
+Searching: AI is searching for the next target. 
+
+TargetingShip: AI attempts to target a ship. 
+
+HittingShip: The AI is locked on a ship.
+
+GenerateCoords(ByRef row As Integer, ByRef column As Integer): 
+
+GenerateCoords will call the correct method to generate the appropriate shot. The parameter "row" receives the line that will be fired. The parameter "column" receives the column to be fired.
+
+TargetCoords(ByRef row As Integer, ByRef column As Integer): 
+
+SearchCoords will randomly generate an attack target in the grid as long as it has not hit that tile.
+
+SearchCoords(ByRef row As Integer, ByRef column As Integer):
+
+SearchCoords will randomly generate shots within the grid as long as its not hit that tile already
+
+ProcessShot(ByVal row As Integer, ByVal col As Integer, ByVal result As AttackResult): 
+
+ProcessShot is able to process each shot generated and call the correct method belonging to that shot. For example, if it is a miss = do nothing, if it is a hit = process that hit location.
+
+ProcessDestroy(ByVal row As Integer, ByVal col As Integer, ByVal ship As Ship): 
+
+processDetroy is able to handle destroyed ship targets and remove targets. It also calls RemoveShotsAround to remove the target it is attacking.
+
+source = current.Source
+
+Source is nothing if the ship was originally hit in the middle. This then searched forward, rather than backward through the list of targets
+
+RemoveShotsAround(ByVal to Remove As Location):
+
+The function “RemoveShotsAround” will remove targets that belong to the destroyed ship by checking if the source of the targets belong to the destroyed ship. If they don't put them on a new stack. Then clear the targets stack and move all the targets that still need to be shot at back onto the targets stack.
+
+ProcessHit(ByVal row As Integer, ByVal col As Integer):
+
+The function “ProcessHit “takes the last hit position coordinate and asks AddTarget to call the method four times each time, calling a new position around the last hit position to create a target around the position. Then it will set the state of the AI, if it does not search or Targership, then start Reordering the target.
+
+ReOrderTargets():
+
+ ReOrderTargets will optimize the target by reordering it in the stack where the target is located. Putting the most important goals at the top, they will be the first to be hit.
+
+MoveToTopOfStack(ByVal row As Integer, ByVal column As Integer): 
+
+The function “MoveToTopOfStack” will reorder the stack by checking the coordinates of each target. If they have the correct column or row value, it will be moved to the _Match stack, otherwise it will be placed on the _NoMatch stack. Then move all the targets from the _NoMatch stack back to the _Targets stack, and these targets will be at the bottom, making them less important. Move all targets from the _matches stack to the _Targets stack, these targets will be at the top and will be shot there for the first time.
+
+AddTarget(ByVal row As Integer, ByVal column As Integer): AddTarget will add the target it wants to fire to the stack.
+
+##AIMediumPlayer.vb
+
+Class AIMediumPlayer: 
+
+The same as AIHardPlayer.But it is Medium Mode.
+
+Private AIState: 
+
+There are currently two states, AI can search for a ship, or if it has found a ship, it will target at the same ship.
+
+GenerateCoords(ByRef row As Integer, ByRef column As Integer):
+ 
+GenerateCoordinates should generate random shot coordinates only if the ship is not found or the ship has been destroyed and new firing coordinates are required.
+
+TargetCoords(ByRef row As Integer, ByRef column As Integer): 
+
+Use TargetCoords when a ship is hit or you will try to destroy the ship.
+
+SearchCoords(ByRef row As Integer, ByRef column As Integer): 
+
+SearchCoords will randomly generate shots within the grid as long as its not hit that tile already.
+
+ProcessShot(ByVal row As Integer, ByVal col As Integer, ByVal result As AttackResult): 
+
+When a ship is discovered, ProcessShot will be called uppon. It will create a stack containing the targets it is trying to hit. These targets will be around the tile being hit.
+
+AddTarget(ByVal row As Integer, ByVal column As Integer): 
+
+AddTarget will add the target it wants to fire to the stack.
+
+##AIOption.vb
+
+AIOption: 
+
+Choose the different AI levels.
+
+Easy: Easy, total random shooting.
+
+Medium: Medium, marks squares around hits.
+
+Hard: As medium, but removes shots once it misses.
+
+##AIPlayer.vb
+
+Class AIPlayer: 
+
+AIPlayer can deploy ships at any time, with the ability to generate coordinates and shoot at tiles.
+Class Location:The location can store the location where the AI player recently hit. Its use determines the difficulty.
+
+Row(): 
+
+The row of the shot.
+
+Column(): 
+
+The column of the shot.
+
+Public Sub New(ByVal row As Integer, ByVal column As Integer):
+
+Sets the last hit made to the local variables.
+
+Public Shared Operator =(ByVal this As Location, ByVal other As Location) As Boolean: 
+
+Check if two locations are equal.or two locations are not equal.
+
+GenerateCoords(ByRef row As Integer, ByRef column As Integer): 
+
+Generate valid rows and columns to target.
+
+ProcessShot(row as integer, col as integer, result as AttackResult): 
+
+The result of the last shot is as follows. Child classes can use it to prepare the next shot.
+
+"result"=The result of the shot
+
+"row"=the row shot
+
+"col"=the column shot
+
+Attack(): 
+
+The AI will continue to attack until the end.
+
+Delay(): 
+
+Wait a short time to simulate thinking time.
+
+##AttackResult.vb
+
+Class AttackResult: AttackResult gives the result after one shot.
+
+Value(): 
+
+The result of the attack.
+
+Ship(): 
+
+The ship, if any, involved in this result.
+
+Text(): 
+
+A textual description of the result.
+
+Row(): 
+
+The row where the attack occurred.
+
+Column(): 
+
+The column where the attack occurred.
+Public New(ByVal value As ResultOfAttack, ByVal text As String, ByVal row As Integer, ByVal column As Integer): Set the _Value to the PossibleAttack value.
+
+New(ByVal value As ResultOfAttack, ByVal ship As Ship, ByVal text As String, ByVal row As Integer, ByVal column As Integer): 
+
+Set the _Value to the PossibleAttack value, and the _Ship to the ship.
+
+ToString(): 
+
+Displays the textual information about the attack.
+
+##BattleShipsGame.vb
+
+Class BattleShipsGame: 
+
+The BattleShipsGame controls a big part of the game. It will add the two players to the game and make sure that both players ships are all deployed before starting the game. It also allows players to shoot and swap turns between player. It will also check if players are destroyed.
+
+AttackCompletedHandler(ByVal sender As Object, ByVal result As AttackResult): 
+
+The attack delegate type is used to send a notification to the player or AI that the attack is over.
+
+Public AttackCompleted: 
+
+An attack completion event will be triggered after the attack is completed. This is the user interface used to play sound effects etc.
+
+Player(): 
+
+Current player. This value will switch between the two players when they attack.
+
+AddDeployedPlayer(ByVal p As Player): 
+
+AddDeployedPlayer adds two players and will ensure that the AI player deploys all ships.
+
+CompleteDeployment(): 
+
+Assign each player's grid as an enemy grid. This allows each player to check the details on the other side's grid.
+
+Shoot(ByVal row As Integer, ByVal col As Integer): 
+
+The shot will be exchanged between players and checked to see if a player has been killed. It also allows the current player to click on the enemy grid.
+
+##Direction.vb
+
+Direction: The direction the ship can be oriented.
+
+LeftRight: The ship is oriented left/right.
+
+UpDown: The ship is oriented up/down.
+
+##ISeaGrid.vb
+
+ISeaGrid: 
+
+The ISeaGrid defines the read only interface of a Grid. This allows each player to see and attack their opponents grid.
+
+Changed: 
+
+Indicates that the grid has changed.
+
+Item(ByVal row As Integer, ByVal column As Integer): 
+
+Provides access to the given row/column.
+
+HitTile(ByVal row As Integer, ByVal col As Integer): 
+
+Mark the indicated tile as shot.
+
+##Player.vb
+
+Player: 
+
+Player has its own _PlayerGrid, and can see an _EnemyGrid, it can also check if all ships are deployed and if all ships are detroyed. A Player can also attach.
+
+Game(): 
+
+Returns the game that the player is part of.
+
+Enemy(): 
+
+Sets the grid of the enemy player.
+
+EnemyGrid(): 
+
+The EnemyGrid is a ISeaGrid because you shouldn't be allowed to see the enemies ships.
+
+PlayerGrid(): 
+
+The PlayerGrid is just a normal SeaGrid where the players ships can be deployed and seen.
+
+ReadyToDeploy(): 
+
+ReadyToDeploy returns true if all ships are deployed.
+
+Ship(ByVal name As ShipName): 
+
+Returns the Player's ship with the given name.
+
+Shots(): 
+
+The number of shots the player has made.
+Missed(): 
+
+Total number of shots that missed.
+
+Score(): 
+
+Player's score
+
+GetShipEnumerator(): 
+
+Makes it possible to enumerate over the ships the player has.
+
+GetEnumerator(): 
+
+Makes it possible to enumerate over the ships the player has.
+
+Attack(): 
+
+Vitual Attack allows the player to shoot.
+
+Shoot(ByVal row As Integer, ByVal col As Integer): 
+
+Shoot at a given row/column.
+
+RandomizeDeployment():
+
+For each ship to deploy in shipist. Generate random position until the ship can be placed.Try to place ship, if position unplaceable, generate new coordinates
+
+##ResultOfAttack.vb
+
+Public Enum ResultOfAttack:
+
+The result of an attack.This function include Hit,Miss,Destroyed,ShotAlready,GameOver.Hit mean player hit something, Miss mean player missed the target, Destroyed mean Player destroyed a ship, ShotAlready mean the location already shot and Gameover mean game is over.
+
+##SeaGrid.vb
+
+Class SeaGrid: 
+
+The SeaGrid is the grid upon which the ships are deployed.The grid is viewable via the ISeaGrid interface as a read only grid. This can be used in conjuncture with the SeaGridAdapter to mask the position of the ships.
+
+Public Event Changed As EventHandler Implements ISeaGrid.Changed: 
+
+The sea grid has changed and should be redrawn.
+
+Width(): 
+
+The width of the sea grid.
+
+Height(): 
+
+The height of the sea grid.
+
+ShipsKilled(): 
+
+ShipsKilled shows the number of ships killed.
+
+Item(ByVal x As Integer, ByVal y As Integer): 
+
+Show the tile view.
+
+AllDeployed(): 
+
+AllDeployed checks if all the ships are deployed.
+
+Public Sub New(ByVal ships As Dictionary(Of ShipName, Ship)): 
+
+SeaGrid constructor, a seagrid has a number of tiles stored in an array.
+
+MoveShip(ByVal row As Integer, ByVal col As Integer, ByVal ship As ShipName, ByVal direction As Direction): 
+
+MoveShips allows for ships to be placed on the seagrid.
+
+AddShip(ByVal row As Integer, ByVal col As Integer, ByVal direction As Direction, ByVal newShip As Ship): 
+
+AddShip add a ship to the SeaGrid.
+
+HitTile(ByVal row As Integer, ByVal col As Integer): 
+
+HitTile hits a tile at a row/col, and whatever tile has been hit, a result will be displayed.
+
+##SeaGridAdapter.vb
+
+Class SeaGridAdapter: 
+
+The SeaGridAdapter allows for the change in a sea grid view. Whenever a ship is presented it changes the view into a sea tile instead of a ship tile.
+
+Public Sub New(ByVal grid As SeaGrid):
+
+Create the SeaGridAdapter, with the grid, and it will allow it to be changed.
+
+Private Sub MyGrid_Changed(ByVal sender As Object, ByVal e As EventArgs):
+
+ MyGrid_Changed causes the grid to be redrawn by raising a changed event.
+
+##Ship.vb
+
+Class Ship: 
+
+A Ship has all the details about itself. For example the shipname,size, number of hits taken and the location. Its able to add tiles,remove, hits taken and if its deployed and destroyed.
+
+Name(): 
+
+The type of ship.
+
+Size(): 
+
+The number of cells that this ship occupies.
+
+Hits():
+
+The number of hits that the ship has taken.
+
+Row():
+
+The row location of the ship.
+
+Column():
+
+The Column location of the ship.
+
+Direction():
+
+The direction of the ship.
+
+AddTile(ByVal tile As Tile):
+
+Add tile adds the ship tile.
+
+Remove():
+
+Remove clears the tile back to a sea tile.
+
+IsDeployed():
+
+ IsDeployed returns if the ships is deployed, if its deplyed it has more than 0 tiles
+
+Deployed(ByVal direction As Direction, ByVal row As Integer, ByVal col As Integer):
+
+Record that the ship is now deployed.
+
+##ShipName.vb
+
+ShipName: The names of all of the ships.
+
+##Tile.vb
+
+Class Tile:
+
+Tile knows its location on the grid, if it is a ship and if it has been shot before.
+
+Public Property Shot():
+
+Has the tile been shot?true if the tile was shot.indicate if the tile has been shot
+
+Row():
+
+The row of the tile in the grid
+
+Column():
+
+The column of the tile in the grid
+
+Ship():
+
+Ship allows for a tile to check if there is ship and add a ship to a tile.
+
+Public Sub New(ByVal row As Integer, ByVal col As Integer, ByVal ship As Ship):
+
+The tile constructor will know where it is on the grid, and is its a ship.
+
+ClearShip():
+
+Clearship will remove the ship from the tile.
+
+View():
+
+View is able to tell the grid what the tile is.
+
+Shoot():
+
+Shoot allows a tile to be shot at, and if the tile has been hit before
+it will give an error.
+
+##TileView.vb
+
+TileView: 
+
+The values that are visable for a given tile.
+
+Sea: The viewer can see sea. May be masking a ship if viewed via a sea adapter.
+
+Miss: The viewer knows that site was attacked but nothing was hit.
+
+Ship: The viewer can see a ship at this site.
+
+Hit: The viewer knows that the site was attacked and something was hit.
+
 
 
 
