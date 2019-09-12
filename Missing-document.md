@@ -1,4 +1,4 @@
-## DiscoveryController.vb
+## DiscoveryController.cs
 HandleDiscoveryInput():
 
 This function checks which key that user pressed, if user presses ESC key is will return to the Main menu, if user clicks the left mouse button it will call DoAttack() function.
@@ -7,12 +7,12 @@ DrawDiscovery():
 
 This function draws the grids for human players and the Computer Players, and Draw the texts of Shots, hits and missed.
 
-## EndingGameController.vb
+## EndingGameController.cs
 DrawEndOfGame():
 
 This function draws the result of game, it will show "YOU LOSE!" or "-- WINNER --" statement after the game.
 
-## GameController.vb
+## GameController.cs
 PlayHitSequence():
 
 if player hits, this function will show animation, and add explosion the play the sound effect of hit.
@@ -25,7 +25,7 @@ AttackCompleted():
 
 This function will check the result after the player attack is completed and if its hit, miss or game over, different functions will be called
 
-## GameResources.vb
+## GameResources.cs
 LoadFonts():
 
 load fonts from res files.
@@ -81,7 +81,7 @@ FreeFonts():FreeImages():FreeSounds():FreeMusic():FreeResources():
 
 Free those resources we have created before.
 
-## UtilityFunctions.vb
+## UtilityFunctions.cs
 
 AddExplosio()
 
@@ -115,13 +115,13 @@ Draws multiple animations on Cells based on the number of cells that have been c
 
 
 
-## Shipsname.vb
+## Shipsname.cs
 
 **public enum ShipName**
 
 The names of all of the ships.
 
-## ship.vb
+## ship.cs
 
 **public int Column**
 
@@ -135,7 +135,7 @@ The direction of the ship.
 
 hit result plus 1
 
-## Player.vb
+## Player.cs
 
 **Public ReadOnly Property Score()**
 
@@ -145,7 +145,7 @@ Returns the value about the score.if the game lose will return 0.game win will r
 
 Randomly deployed player hits.
 
-## AIHardpalyer.vb,AIMediumPlayer.vb
+## AIHardpalyer.cs,AIMediumPlayer.cs
 
 **Public Sub New(ByVal game As BattleShipsGame)**
 
