@@ -115,13 +115,13 @@ Draws multiple animations on Cells based on the number of cells that have been c
 
 
 
-##Shipsname.cs
+## Shipsname.cs
 
 **public enum ShipName**
 
 The names of all of the ships.
 
-##ship.cs
+## ship.cs
 
 **public int Column**
 
