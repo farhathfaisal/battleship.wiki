@@ -115,13 +115,13 @@ Draws multiple animations on Cells based on the number of cells that have been c
 
 
 
-## Shipsname.cs
+## Shipsname.vb
 
 **public enum ShipName**
 
 The names of all of the ships.
 
-## ship.cs
+## ship.vb
 
 **public int Column**
 
@@ -135,3 +135,18 @@ The direction of the ship.
 
 hit result plus 1
 
+## Player.vb
+
+**Public ReadOnly Property Score()**
+
+Returns the value about the score.if the game lose will return 0.game win will return the score.
+
+**Public Overridable Sub RandomizeDeployment()**
+
+Randomly deployed player hits.
+
+## AIHardpalyer.vb,AIMediumPlayer.vb
+
+**Public Sub New(ByVal game As BattleShipsGame)**
+
+Call other functions
